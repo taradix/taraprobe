@@ -4,8 +4,7 @@ scrape_configs:
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job=~"blackbox-.*|jetson|nginx"}'
-        - 'up'
+        - '{__name__=~".+"}'
     static_configs:
       - targets: ['tarachat-prometheus:9090']
 
@@ -14,6 +13,6 @@ scrape_configs:
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job="borg"}'
+        - '{__name__=~".+"}'
     static_configs:
       - targets: ['tararchive-prometheus:9090']
