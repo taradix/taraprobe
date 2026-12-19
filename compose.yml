@@ -1,0 +1,62 @@
+name: taraprobe-dev
+
+services:
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.55.1
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks:
+      default:
+        aliases:
+          - taraprobe-cadvisor
+    command:
+      - '--docker_only=true'
+      - '--enable_metrics=cpu,memory,network'
+    restart: always
+    devices:
+      - /dev/kmsg
+    privileged: true
+
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/host:ro,rslave
+    networks:
+      default:
+        aliases:
+          - taraprobe-node-exporter
+    command:
+      - '--path.rootfs=/host'
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|run)($|/)"
+      - "--collector.filesystem.fs-types-exclude=^(sysfs|proc|auto|cgroup.*|tmpfs|devpts|nsfs|overlay)$"
+    restart: always
+    pid: host
+    uts: host
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    environment:
+      - HOST=dev
+    networks:
+      default:
+        aliases:
+          - taraprobe-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=7d'
+    restart: always
+
+volumes:
+  prometheus-data:
