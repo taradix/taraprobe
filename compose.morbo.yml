@@ -1,0 +1,15 @@
+name: taraprobe
+
+services:
+  prometheus:
+    volumes:
+      - ./prometheus/morbo:/etc/prometheus-host:ro
+    environment:
+      - HOST=morbo
+    networks:
+      tararchive:
+
+networks:
+  tararchive:
+    external: true
+    name: tararchive_default
