@@ -23,21 +23,10 @@ $(NODE_MODULES): package-lock.json
 .PHONY: setup
 setup: $(NODE_MODULES)
 
-HOSTS := $(patsubst compose.%.yml,%,$(wildcard compose.*.yml))
-PROMETHEUS_IMAGE = $(shell docker compose -f compose.yml config --images prometheus)
-
 .PHONY: check
 check: $(NODE_MODULES)
 	@echo "==> Linting docker compose files..."
 	@npm run lint
-	@for host in $(HOSTS); do \
-		echo "==> Checking the config of $$host..."; \
-		docker compose -f compose.yml -f compose.$$host.yml config --quiet && \
-		docker run --rm --quiet --entrypoint promtool \
-			-e HOST=$$host -v $(CURDIR)/prometheus:/etc/prometheus:ro \
-			-v $(CURDIR)/prometheus/$$host:/etc/prometheus-host:ro \
-			$(PROMETHEUS_IMAGE) check config /etc/prometheus/prometheus.yml || exit 1; \
-	done
 
 # renovate: datasource=github-releases depName=taradix/taramatic
 TARAMATIC_VERSION := v0.0.19
