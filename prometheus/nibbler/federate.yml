@@ -1,0 +1,19 @@
+scrape_configs:
+  - job_name: 'federate-tarachat'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|jetson|nginx"}'
+        - 'up'
+    static_configs:
+      - targets: ['tarachat-prometheus:9090']
+
+  - job_name: 'federate-tararchive'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job="borg"}'
+    static_configs:
+      - targets: ['tararchive-prometheus:9090']

@@ -1,0 +1,35 @@
+name: taraprobe
+
+services:
+  prometheus:
+    volumes:
+      - ./prometheus/bender:/etc/prometheus-host:ro
+    environment:
+      - HOST=bender
+    networks:
+      taralists:
+      taramail:
+      tarameteo:
+      taramid:
+      tararchive:
+      tarawiki:
+
+networks:
+  taralists:
+    external: true
+    name: taralists_default
+  taramail:
+    external: true
+    name: taramail_default
+  tarameteo:
+    external: true
+    name: tarameteo_default
+  taramid:
+    external: true
+    name: taramid_default
+  tararchive:
+    external: true
+    name: tararchive_default
+  tarawiki:
+    external: true
+    name: tarawiki_default

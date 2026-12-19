@@ -1,0 +1,21 @@
+name: taraprobe
+
+services:
+  prometheus:
+    volumes:
+      - ./prometheus/nibbler:/etc/prometheus-host:ro
+    environment:
+      - HOST=nibbler
+    ports:
+      - '${PROMETHEUS_BIND:-}:9091:9090'
+    networks:
+      tarachat:
+      tararchive:
+
+networks:
+  tarachat:
+    external: true
+    name: tarachat_default
+  tararchive:
+    external: true
+    name: tararchive_default

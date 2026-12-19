@@ -1,0 +1,65 @@
+scrape_configs:
+  - job_name: 'federate-taralists'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|nginx"}'
+        - 'pg_up'
+        - 'up'
+    static_configs:
+      - targets: ['taralists-prometheus:9090']
+
+  - job_name: 'federate-taramail'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|dovecot|rspamd|postfix"}'
+        - 'dovecot_build_info'
+        - 'rspamd_info'
+        - 'mysql_up'
+        - 'up'
+    static_configs:
+      - targets: ['taramail-prometheus:9090']
+
+  - job_name: 'federate-tarameteo'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"api|blackbox-.*|nginx"}'
+        - 'up'
+    static_configs:
+      - targets: ['tarameteo-prometheus:9090']
+
+  - job_name: 'federate-taramid'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|nginx"}'
+        - 'pg_up'
+        - 'up'
+    static_configs:
+      - targets: ['taramid-prometheus:9090']
+
+  - job_name: 'federate-tararchive'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job="borg"}'
+    static_configs:
+      - targets: ['tararchive-prometheus:9090']
+
+  - job_name: 'federate-tarawiki'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*"}'
+        - 'pg_up'
+        - 'up'
+    static_configs:
+      - targets: ['tarawiki-prometheus:9090']
