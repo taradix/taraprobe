@@ -7,7 +7,7 @@ services:
     environment:
       - HOST=nibbler
     ports:
-      - '${PROMETHEUS_BIND:-}:9091:9090'
+      - '${PROMETHEUS_BIND:-}:9090:9090'
     networks:
       tarachat:
       tararchive:
