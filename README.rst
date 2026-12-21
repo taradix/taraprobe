@@ -25,9 +25,3 @@ A push to main deploys to morbo, nibbler and bender, one at a time. Each host
 has a GitHub environment of the same name with the ``SSH_HOST``, ``SSH_USER``,
 ``SSH_PRIVATE_KEY`` and ``SSH_PORT`` secrets, and a deploy key for
 ``/usr/local/bin/deploy /srv/taraprobe``.
-
-
-Contributing
-------------
-
-See `how to contribute <https://github.com/taradix/.github/blob/main/docs/CONTRIBUTING.md>`_.
