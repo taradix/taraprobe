@@ -7,12 +7,12 @@ from pytest_xdocker.compose import ComposeServer, PullPolicy
 
 
 @pytest.fixture(scope="session")
-def compose_server(process, request):
+def compose_server(compose_project_name, process, request):
     """Compose server in its own project, so it doesn't clash with a deployed taraprobe."""
     root = request.config.rootpath.parent
     return partial(
         ComposeServer,
-        project="taraprobe-test",
+        project=compose_project_name,
         compose_files=[root / "compose.yml"],
         pull=PullPolicy.MISSING,
         process=process,
