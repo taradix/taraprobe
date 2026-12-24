@@ -8,16 +8,8 @@ services:
       - HOST=morbo
     networks:
       tararchive:
-      # Also where taramux's nginx serves it to tarapulse, by this name,
-      # since taramux's own Prometheus is also named prometheus.
-      taramux:
-        aliases:
-          - taraprobe-prometheus
 
 networks:
-  taramux:
-    external: true
-    name: taramux_default
   tararchive:
     external: true
     name: tararchive_default
