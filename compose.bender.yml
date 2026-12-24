@@ -11,6 +11,7 @@ services:
       taramail:
       tarameteo:
       taramid:
+      taramux:
       tararchive:
       tarawiki:
 
@@ -27,6 +28,9 @@ networks:
   taramid:
     external: true
     name: taramid_default
+  taramux:
+    external: true
+    name: taramux_default
   tararchive:
     external: true
     name: tararchive_default

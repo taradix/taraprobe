@@ -1,4 +1,13 @@
 scrape_configs:
+  - job_name: 'federate-taramux'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{__name__=~".+"}'
+    static_configs:
+      - targets: ['taramux-prometheus:9090']
+
   - job_name: 'federate-tararchive'
     honor_labels: true
     metrics_path: '/federate'
