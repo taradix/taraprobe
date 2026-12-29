@@ -28,24 +28,25 @@ check: $(NODE_MODULES)
 	@echo "==> Linting docker compose files..."
 	@npm run lint
 
-# renovate: datasource=github-releases depName=taradix/taramatic
-TARAMATIC_VERSION := v0.0.32
-TARAMATIC := .bin/taramatic-$(TARAMATIC_VERSION)
+# renovate: datasource=github-releases depName=taradix/taracompose
+TARACOMPOSE_VERSION := v0.0.35
+TARACOMPOSE := .bin/taracompose-$(TARACOMPOSE_VERSION)
 
-$(TARAMATIC):
-	@echo "==> Downloading taramatic $(TARAMATIC_VERSION)..."
+$(TARACOMPOSE):
+	@echo "==> Downloading taracompose $(TARACOMPOSE_VERSION)..."
 	@mkdir -p .bin
-	@rm -f .bin/taramatic-*
-	@curl -sSfL https://github.com/taradix/taramatic/releases/download/$(TARAMATIC_VERSION)/taramatic_linux_$$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz | tar -xz -C .bin taramatic
-	@mv .bin/taramatic $@
+	@rm -f .bin/taracompose*
+	@curl -sSfL https://github.com/taradix/taracompose/releases/download/$(TARACOMPOSE_VERSION)/taracompose_linux_$$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz | tar -xz -C .bin taracompose
+	@mv .bin/taracompose $@
+	@ln -s $(notdir $@) .bin/taracompose
 
 .PHONY: deploy
-deploy: $(TARAMATIC)
-	@$(TARAMATIC) deploy --detach --remove-orphans --wait --no-build
+deploy: $(TARACOMPOSE)
+	@$(TARACOMPOSE) up --detach --remove-orphans --wait --no-build
 
 .PHONY: undeploy
-undeploy: $(TARAMATIC)
-	@$(TARAMATIC) undeploy
+undeploy: $(TARACOMPOSE)
+	@$(TARACOMPOSE) down
 
 .PHONY: clean
 clean:
