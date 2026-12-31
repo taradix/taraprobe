@@ -20,14 +20,6 @@ def compose_server(compose_project_name, process, request):
 
 
 @pytest.fixture(scope="session")
-def cadvisor_service(compose_server):
-    """cAdvisor service fixture."""
-    server = compose_server("Starting cAdvisor")
-    with server.run("cadvisor") as service:
-        yield service
-
-
-@pytest.fixture(scope="session")
 def node_exporter_service(compose_server):
     """Node exporter service fixture."""
     server = compose_server("Listening on")
@@ -36,7 +28,7 @@ def node_exporter_service(compose_server):
 
 
 @pytest.fixture(scope="session")
-def prometheus_service(compose_server, cadvisor_service, node_exporter_service):
+def prometheus_service(compose_server, node_exporter_service):
     """Prometheus service fixture, with the exporters it scrapes."""
     server = compose_server("Server is ready to receive web requests.")
     with server.run("prometheus") as service:
